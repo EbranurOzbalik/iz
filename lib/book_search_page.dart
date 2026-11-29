@@ -6,6 +6,7 @@ import 'book.dart';
 import 'book_cover.dart';
 import 'book_detail_page.dart';
 import 'book_language.dart';
+import 'network_failure.dart';
 
 class BookSearchPage extends StatefulWidget {
   const BookSearchPage({
@@ -242,26 +243,16 @@ class _BookSearchPageState extends State<BookSearchPage> {
   }
 
   String searchErrorMessage(Object error) {
-    if (error is DioException) {
-      switch (error.type) {
-        case DioExceptionType.connectionTimeout:
-        case DioExceptionType.sendTimeout:
-        case DioExceptionType.receiveTimeout:
-          return 'Arama uzun sürdü. Lütfen tekrar dene.';
-        case DioExceptionType.connectionError:
-          return 'Bağlantı kurulamadı. İnternet bağlantını kontrol et.';
-        case DioExceptionType.badResponse:
-          if (error.response?.statusCode == 429) {
-            return 'Çok sık arama yapıldı. Biraz bekleyip tekrar dene.';
-          }
-          if ((error.response?.statusCode ?? 0) >= 500) {
-            return 'Kitap servisi şu an yanıt veremiyor. Daha sonra tekrar dene.';
-          }
-        default:
-          break;
-      }
-    }
-    return 'Kitaplar yüklenemedi. Lütfen tekrar dene.';
+    final failure = NetworkFailure.from(error);
+    return switch (failure.kind) {
+      NetworkFailureKind.timeout => 'Arama uzun sürdü. Lütfen tekrar dene.',
+      NetworkFailureKind.rateLimited =>
+        'Çok sık arama yapıldı. Biraz bekleyip tekrar dene.',
+      NetworkFailureKind.server =>
+        'Kitap servisi şu an yanıt veremiyor. Daha sonra tekrar dene.',
+      NetworkFailureKind.offline => failure.message(resource: 'Kitaplar'),
+      _ => 'Kitaplar yüklenemedi. Lütfen tekrar dene.',
+    };
   }
 
   @override
