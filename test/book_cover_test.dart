@@ -2,8 +2,8 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:iz/book.dart';
-import 'package:iz/book_cover.dart';
+import 'package:iz/features/books/book.dart';
+import 'package:iz/features/books/book_cover.dart';
 
 void main() {
   testWidgets('Books without covers show a sized accessible placeholder', (

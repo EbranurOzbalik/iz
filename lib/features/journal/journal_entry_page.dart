@@ -4,21 +4,21 @@ import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
-import 'book.dart';
-import 'book_cover.dart';
-import 'book_detail_page.dart';
-import 'book_edition.dart';
-import 'book_language.dart';
-import 'book_title_suggestions.dart';
-import 'journal.dart';
-import 'journal_cover.dart';
-import 'journal_store.dart';
-import 'movie.dart';
-import 'movie_catalog.dart';
-import 'movie_poster.dart';
-import 'movie_widgets.dart';
-import 'tmdb_attribution.dart';
-import 'reminder_service.dart';
+import 'package:iz/features/books/book.dart';
+import 'package:iz/features/books/book_cover.dart';
+import 'package:iz/features/books/book_detail_page.dart';
+import 'package:iz/features/books/book_edition.dart';
+import 'package:iz/features/books/book_language.dart';
+import 'package:iz/features/books/book_title_suggestions.dart';
+import 'package:iz/features/journal/journal.dart';
+import 'package:iz/features/journal/journal_cover.dart';
+import 'package:iz/features/journal/journal_store.dart';
+import 'package:iz/features/catalog/movie.dart';
+import 'package:iz/features/catalog/movie_catalog.dart';
+import 'package:iz/features/catalog/movie_poster.dart';
+import 'package:iz/features/catalog/movie_widgets.dart';
+import 'package:iz/features/catalog/tmdb_attribution.dart';
+import 'package:iz/features/journal/reminder_service.dart';
 
 class AddJournalEntryPage extends StatefulWidget {
   const AddJournalEntryPage({

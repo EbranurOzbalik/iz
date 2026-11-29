@@ -1,11 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:package_info_plus/package_info_plus.dart';
-import 'package:iz/app_info_page.dart';
-import 'package:iz/discover_page.dart';
-import 'package:iz/journal.dart';
-import 'package:iz/journal_store.dart';
-import 'package:iz/release_config.dart';
+import 'package:iz/features/settings/app_info_page.dart';
+import 'package:iz/features/discover/discover_page.dart';
+import 'package:iz/features/journal/journal.dart';
+import 'package:iz/features/journal/journal_store.dart';
+import 'package:iz/core/release_config.dart';
 
 import 'journal_test_support.dart';
 import 'movie_test_support.dart';

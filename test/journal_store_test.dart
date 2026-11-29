@@ -1,7 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:iz/book.dart';
-import 'package:iz/journal.dart';
-import 'package:iz/journal_store.dart';
+import 'package:iz/features/books/book.dart';
+import 'package:iz/features/journal/journal.dart';
+import 'package:iz/features/journal/journal_store.dart';
 
 import 'journal_test_support.dart';
 

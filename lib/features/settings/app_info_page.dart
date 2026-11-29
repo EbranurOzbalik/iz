@@ -5,9 +5,9 @@ import 'package:flutter/services.dart';
 import 'package:package_info_plus/package_info_plus.dart';
 import 'package:url_launcher/url_launcher.dart';
 
-import 'journal_store.dart';
-import 'release_config.dart';
-import 'tmdb_attribution.dart';
+import 'package:iz/features/journal/journal_store.dart';
+import 'package:iz/core/release_config.dart';
+import 'package:iz/features/catalog/tmdb_attribution.dart';
 
 Future<void> openExternal(BuildContext context, Uri uri) async {
   try {

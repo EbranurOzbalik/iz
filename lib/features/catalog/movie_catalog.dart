@@ -1,7 +1,7 @@
 import 'package:dio/dio.dart';
 
-import 'movie.dart';
-import 'network_failure.dart';
+import 'package:iz/features/catalog/movie.dart';
+import 'package:iz/core/network_failure.dart';
 
 abstract interface class MovieCatalog {
   bool get isConfigured;

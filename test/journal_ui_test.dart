@@ -1,12 +1,12 @@
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:iz/book.dart';
-import 'package:iz/book_detail_page.dart';
-import 'package:iz/journal.dart';
-import 'package:iz/journal_calendar.dart';
-import 'package:iz/journal_entry_page.dart';
-import 'package:iz/journal_store.dart';
+import 'package:iz/features/books/book.dart';
+import 'package:iz/features/books/book_detail_page.dart';
+import 'package:iz/features/journal/journal.dart';
+import 'package:iz/features/journal/journal_calendar.dart';
+import 'package:iz/features/journal/journal_entry_page.dart';
+import 'package:iz/features/journal/journal_store.dart';
 import 'package:iz/main.dart';
 
 import 'journal_test_support.dart';

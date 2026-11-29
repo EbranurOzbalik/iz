@@ -1,5 +1,5 @@
-import 'book.dart';
-import 'movie.dart';
+import 'package:iz/features/books/book.dart';
+import 'package:iz/features/catalog/movie.dart';
 
 enum MediaType {
   book('Kitap'),

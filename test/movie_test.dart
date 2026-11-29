@@ -1,7 +1,7 @@
 import 'package:dio/dio.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:iz/movie.dart';
-import 'package:iz/movie_catalog.dart';
+import 'package:iz/features/catalog/movie.dart';
+import 'package:iz/features/catalog/movie_catalog.dart';
 
 Map<String, dynamic> filmData({
   int id = 157336,

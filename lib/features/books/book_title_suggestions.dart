@@ -3,10 +3,10 @@ import 'dart:async';
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 
-import 'book.dart';
-import 'book_cover.dart';
-import 'book_discovery.dart';
-import 'book_language.dart';
+import 'package:iz/features/books/book.dart';
+import 'package:iz/features/books/book_cover.dart';
+import 'package:iz/features/books/book_discovery.dart';
+import 'package:iz/features/books/book_language.dart';
 
 class BookTitleSuggestions extends StatefulWidget {
   const BookTitleSuggestions({

@@ -2,9 +2,9 @@ import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
-import 'book.dart';
-import 'book_cover.dart';
-import 'book_edition.dart';
+import 'package:iz/features/books/book.dart';
+import 'package:iz/features/books/book_cover.dart';
+import 'package:iz/features/books/book_edition.dart';
 
 typedef SaveBook = Future<void> Function(Book book, int? pageCount);
 

@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:url_launcher/url_launcher.dart';
 
-import 'movie.dart';
+import 'package:iz/features/catalog/movie.dart';
 
 class MovieAttribution extends StatelessWidget {
   const MovieAttribution({super.key, this.movie});

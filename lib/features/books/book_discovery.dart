@@ -1,8 +1,8 @@
 import 'package:dio/dio.dart';
 
-import 'book.dart';
-import 'book_language.dart';
-import 'journal.dart';
+import 'package:iz/features/books/book.dart';
+import 'package:iz/features/books/book_language.dart';
+import 'package:iz/features/journal/journal.dart';
 
 enum BookTopic {
   fiction('Roman', 'fiction'),

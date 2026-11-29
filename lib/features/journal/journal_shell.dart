@@ -1,23 +1,23 @@
 import 'package:flutter/material.dart';
 
-import 'book.dart';
-import 'book_detail_page.dart';
-import 'book_discovery.dart';
-import 'book_discovery_section.dart';
-import 'book_language.dart';
-import 'book_search_page.dart';
-import 'journal.dart';
-import 'journal_calendar.dart';
-import 'journal_cover.dart';
-import 'journal_entry_page.dart';
-import 'journal_store.dart';
-import 'journal_statistics_page.dart';
-import 'discover_page.dart';
-import 'movie_catalog.dart';
-import 'movie.dart';
-import 'app_info_page.dart';
-import 'catalog_discovery_section.dart';
-import 'reminder_service.dart';
+import 'package:iz/features/books/book.dart';
+import 'package:iz/features/books/book_detail_page.dart';
+import 'package:iz/features/books/book_discovery.dart';
+import 'package:iz/features/books/book_discovery_section.dart';
+import 'package:iz/features/books/book_language.dart';
+import 'package:iz/features/books/book_search_page.dart';
+import 'package:iz/features/journal/journal.dart';
+import 'package:iz/features/journal/journal_calendar.dart';
+import 'package:iz/features/journal/journal_cover.dart';
+import 'package:iz/features/journal/journal_entry_page.dart';
+import 'package:iz/features/journal/journal_store.dart';
+import 'package:iz/features/journal/journal_statistics_page.dart';
+import 'package:iz/features/discover/discover_page.dart';
+import 'package:iz/features/catalog/movie_catalog.dart';
+import 'package:iz/features/catalog/movie.dart';
+import 'package:iz/features/settings/app_info_page.dart';
+import 'package:iz/features/catalog/catalog_discovery_section.dart';
+import 'package:iz/features/journal/reminder_service.dart';
 
 class JournalShell extends StatefulWidget {
   const JournalShell({

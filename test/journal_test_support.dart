@@ -1,8 +1,8 @@
 import 'package:dio/dio.dart';
-import 'package:iz/book.dart';
-import 'package:iz/book_discovery.dart';
-import 'package:iz/book_language.dart';
-import 'package:iz/journal_store.dart';
+import 'package:iz/features/books/book.dart';
+import 'package:iz/features/books/book_discovery.dart';
+import 'package:iz/features/books/book_language.dart';
+import 'package:iz/features/journal/journal_store.dart';
 
 class StubBookDiscovery implements BookDiscoverySource {
   Future<List<Book>> Function(CancelToken)? onPopular;

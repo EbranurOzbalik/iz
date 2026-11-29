@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
-import 'journal.dart';
-import 'journal_cover.dart';
+import 'package:iz/features/journal/journal.dart';
+import 'package:iz/features/journal/journal_cover.dart';
 
 const _months = [
   'Oca',

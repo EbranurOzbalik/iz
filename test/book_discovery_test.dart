@@ -1,7 +1,7 @@
 import 'package:dio/dio.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:iz/book_discovery.dart';
-import 'package:iz/book_language.dart';
+import 'package:iz/features/books/book_discovery.dart';
+import 'package:iz/features/books/book_language.dart';
 
 void main() {
   late Dio dio;

@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-import 'book.dart';
+import 'package:iz/features/books/book.dart';
 
 class BookCover extends StatelessWidget {
   const BookCover({

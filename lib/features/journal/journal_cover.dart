@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 
-import 'book_cover.dart';
-import 'journal.dart';
-import 'movie_poster.dart';
+import 'package:iz/features/books/book_cover.dart';
+import 'package:iz/features/journal/journal.dart';
+import 'package:iz/features/catalog/movie_poster.dart';
 
 IconData mediaIcon(MediaType type) => switch (type) {
   MediaType.book => Icons.menu_book_outlined,

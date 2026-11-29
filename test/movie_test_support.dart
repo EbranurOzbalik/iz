@@ -1,6 +1,6 @@
 import 'package:dio/dio.dart';
-import 'package:iz/movie.dart';
-import 'package:iz/movie_catalog.dart';
+import 'package:iz/features/catalog/movie.dart';
+import 'package:iz/features/catalog/movie_catalog.dart';
 
 const testMovie = Movie(
   id: 157336,

@@ -5,7 +5,7 @@ import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:timezone/data/latest.dart' as tz_data;
 import 'package:timezone/timezone.dart' as tz;
 
-import 'journal.dart';
+import 'package:iz/features/journal/journal.dart';
 
 abstract interface class ReminderService {
   Future<bool> schedule(JournalEntry entry);

@@ -1,14 +1,14 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 
-import 'iz_theme.dart';
-import 'book_discovery.dart';
-import 'journal_shell.dart';
-import 'journal_store.dart';
-import 'movie_catalog.dart';
-import 'reminder_service.dart';
+import 'package:iz/core/iz_theme.dart';
+import 'package:iz/features/books/book_discovery.dart';
+import 'package:iz/features/journal/journal_shell.dart';
+import 'package:iz/features/journal/journal_store.dart';
+import 'package:iz/features/catalog/movie_catalog.dart';
+import 'package:iz/features/journal/reminder_service.dart';
 
-export 'book_search_page.dart';
+export 'package:iz/features/books/book_search_page.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();

@@ -1,6 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:iz/journal.dart';
-import 'package:iz/journal_statistics_page.dart';
+import 'package:iz/features/journal/journal.dart';
+import 'package:iz/features/journal/journal_statistics_page.dart';
 
 void main() {
   test('Dizi ve tiyatro ayrıntıları kayıt döngüsünde korunur', () {

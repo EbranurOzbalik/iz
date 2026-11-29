@@ -1,11 +1,11 @@
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 
-import 'book.dart';
-import 'book_cover.dart';
-import 'book_discovery.dart';
-import 'book_language.dart';
-import 'journal.dart';
+import 'package:iz/features/books/book.dart';
+import 'package:iz/features/books/book_cover.dart';
+import 'package:iz/features/books/book_discovery.dart';
+import 'package:iz/features/books/book_language.dart';
+import 'package:iz/features/journal/journal.dart';
 
 class BookDiscoverySection extends StatefulWidget {
   const BookDiscoverySection({

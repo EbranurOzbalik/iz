@@ -2,15 +2,15 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:iz/journal.dart';
-import 'package:iz/journal_entry_page.dart';
-import 'package:iz/journal_store.dart';
+import 'package:iz/features/journal/journal.dart';
+import 'package:iz/features/journal/journal_entry_page.dart';
+import 'package:iz/features/journal/journal_store.dart';
 import 'package:iz/main.dart';
-import 'package:iz/catalog_discovery_section.dart';
-import 'package:iz/discover_page.dart';
-import 'package:iz/movie.dart';
-import 'package:iz/movie_poster.dart';
-import 'package:iz/movie_widgets.dart';
+import 'package:iz/features/catalog/catalog_discovery_section.dart';
+import 'package:iz/features/discover/discover_page.dart';
+import 'package:iz/features/catalog/movie.dart';
+import 'package:iz/features/catalog/movie_poster.dart';
+import 'package:iz/features/catalog/movie_widgets.dart';
 
 import 'journal_test_support.dart';
 import 'movie_test_support.dart';

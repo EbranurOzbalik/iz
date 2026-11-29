@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-import 'journal.dart';
+import 'package:iz/features/journal/journal.dart';
 
 class JournalStatistics {
   JournalStatistics(

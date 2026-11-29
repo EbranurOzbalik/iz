@@ -1,5 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:iz/book.dart';
+import 'package:iz/features/books/book.dart';
 
 void main() {
   test(

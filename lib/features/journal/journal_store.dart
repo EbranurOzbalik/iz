@@ -3,9 +3,9 @@ import 'dart:convert';
 import 'package:flutter/foundation.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
-import 'book.dart';
-import 'journal.dart';
-import 'movie.dart';
+import 'package:iz/features/books/book.dart';
+import 'package:iz/features/journal/journal.dart';
+import 'package:iz/features/catalog/movie.dart';
 
 abstract interface class JournalStorage {
   Future<String?> read();

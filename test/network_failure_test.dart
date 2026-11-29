@@ -1,6 +1,6 @@
 import 'package:dio/dio.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:iz/network_failure.dart';
+import 'package:iz/core/network_failure.dart';
 
 void main() {
   test('network failures classify retryable connection problems', () {

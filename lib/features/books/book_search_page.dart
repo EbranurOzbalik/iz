@@ -2,11 +2,11 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:dio/dio.dart';
-import 'book.dart';
-import 'book_cover.dart';
-import 'book_detail_page.dart';
-import 'book_language.dart';
-import 'network_failure.dart';
+import 'package:iz/features/books/book.dart';
+import 'package:iz/features/books/book_cover.dart';
+import 'package:iz/features/books/book_detail_page.dart';
+import 'package:iz/features/books/book_language.dart';
+import 'package:iz/core/network_failure.dart';
 
 class BookSearchPage extends StatefulWidget {
   const BookSearchPage({

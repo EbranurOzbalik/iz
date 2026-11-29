@@ -1,5 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:iz/book_edition.dart';
+import 'package:iz/features/books/book_edition.dart';
 
 void main() {
   test('Edition details keep page count and unique nonblank publishers', () {

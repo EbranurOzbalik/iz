@@ -1,10 +1,10 @@
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 
-import 'journal.dart';
-import 'movie.dart';
-import 'movie_catalog.dart';
-import 'movie_poster.dart';
+import 'package:iz/features/journal/journal.dart';
+import 'package:iz/features/catalog/movie.dart';
+import 'package:iz/features/catalog/movie_catalog.dart';
+import 'package:iz/features/catalog/movie_poster.dart';
 
 class CatalogDiscoverySection extends StatefulWidget {
   const CatalogDiscoverySection({

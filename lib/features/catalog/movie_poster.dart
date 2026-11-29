@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'movie.dart';
+import 'package:iz/features/catalog/movie.dart';
 
 class MoviePoster extends StatelessWidget {
   const MoviePoster({super.key, required this.movie, this.width = 70});

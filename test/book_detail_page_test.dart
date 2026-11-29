@@ -4,9 +4,9 @@ import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:iz/book.dart';
-import 'package:iz/book_cover.dart';
-import 'package:iz/book_detail_page.dart';
+import 'package:iz/features/books/book.dart';
+import 'package:iz/features/books/book_cover.dart';
+import 'package:iz/features/books/book_detail_page.dart';
 
 void main() {
   group('Copying book information', () {
