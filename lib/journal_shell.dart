@@ -41,11 +41,14 @@ class _JournalShellState extends State<JournalShell>
   MediaType? category;
   JournalStatus? archiveStatus;
   BookLanguage recommendationLanguage = BookLanguage.turkish;
-  late final MovieCatalog catalog = widget.movies ?? IzMovieCatalog();
+  IzMovieCatalog? ownedCatalog;
+  late final MovieCatalog catalog;
 
   @override
   void initState() {
     super.initState();
+    final source = widget.movies ?? (ownedCatalog = IzMovieCatalog());
+    catalog = MemoryCachedMovieCatalog(source);
     WidgetsBinding.instance.addObserver(this);
     if (!widget.store.loaded) widget.store.load();
   }
@@ -53,7 +56,7 @@ class _JournalShellState extends State<JournalShell>
   @override
   void dispose() {
     WidgetsBinding.instance.removeObserver(this);
-    if (widget.movies == null) (catalog as IzMovieCatalog).dispose();
+    ownedCatalog?.dispose();
     super.dispose();
   }
 

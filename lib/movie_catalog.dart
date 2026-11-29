@@ -1,6 +1,7 @@
 import 'package:dio/dio.dart';
 
 import 'movie.dart';
+import 'network_failure.dart';
 
 abstract interface class MovieCatalog {
   bool get isConfigured;
@@ -254,15 +255,89 @@ class TmdbMovieCatalog implements MovieCatalog {
   }
 }
 
-String movieErrorMessage(Object error) {
-  if (error is DioException) {
-    if (error.response?.statusCode == 401 ||
-        error.response?.statusCode == 403) {
-      return 'Film kataloğuna erişilemiyor. Daha sonra tekrar deneyebilirsin.';
-    }
-    if (error.response?.statusCode == 429) {
-      return 'Film servisi yoğun. Biraz sonra tekrar dene.';
+/// Keeps the last successful response available during short connection
+/// interruptions. The cache intentionally lives only for the app session so
+/// catalog changes are picked up on the next launch.
+class MemoryCachedMovieCatalog implements MovieCatalog {
+  MemoryCachedMovieCatalog(this.delegate);
+
+  final MovieCatalog delegate;
+  final Map<String, List<Movie>> _lists = {};
+  final Map<String, Movie> _details = {};
+
+  @override
+  bool get isConfigured => delegate.isConfigured;
+
+  String _listKey(
+    String operation,
+    MovieLocale locale,
+    CatalogKind kind,
+    Object value,
+  ) => '$operation:${locale.name}:${kind.name}:$value';
+
+  @override
+  Future<List<Movie>> featured(
+    MovieLocale locale,
+    CancelToken token, {
+    CatalogKind kind = CatalogKind.film,
+    int offset = 0,
+  }) async {
+    final key = _listKey('featured', locale, kind, offset);
+    try {
+      final result = await delegate.featured(
+        locale,
+        token,
+        kind: kind,
+        offset: offset,
+      );
+      return _lists[key] = List.unmodifiable(result);
+    } catch (error) {
+      if (token.isCancelled) rethrow;
+      return _lists[key] ?? (throw error);
     }
   }
-  return 'Film bilgileri yüklenemedi. Bağlantını kontrol edip tekrar deneyebilirsin.';
+
+  @override
+  Future<List<Movie>> search(
+    String query,
+    MovieLocale locale,
+    CancelToken token, {
+    CatalogKind kind = CatalogKind.film,
+  }) async {
+    final normalized = query.trim().toLowerCase();
+    final key = _listKey('search', locale, kind, normalized);
+    try {
+      final result = await delegate.search(query, locale, token, kind: kind);
+      return _lists[key] = List.unmodifiable(result);
+    } catch (error) {
+      if (token.isCancelled) rethrow;
+      return _lists[key] ?? (throw error);
+    }
+  }
+
+  @override
+  Future<Movie> details(
+    int id,
+    MovieLocale locale,
+    CancelToken token, {
+    CatalogKind kind = CatalogKind.film,
+  }) async {
+    final key = '${locale.name}:${kind.name}:$id';
+    try {
+      final result = await delegate.details(id, locale, token, kind: kind);
+      return _details[key] = result;
+    } catch (error) {
+      if (token.isCancelled) rethrow;
+      return _details[key] ?? (throw error);
+    }
+  }
+
+  void clear() {
+    _lists.clear();
+    _details.clear();
+  }
+}
+
+String movieErrorMessage(Object error) {
+  return NetworkFailure.from(error).message(resource: 'Film bilgileri');
 }

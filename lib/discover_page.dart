@@ -113,7 +113,8 @@ class MovieSearchPage extends StatefulWidget {
 class _MovieSearchPageState extends State<MovieSearchPage> {
   final query = TextEditingController();
   MovieLocale locale = MovieLocale.turkish;
-  late final MovieCatalog catalog = widget.catalog ?? IzMovieCatalog();
+  IzMovieCatalog? ownedCatalog;
+  late final MovieCatalog catalog;
   CatalogKind get kind => switch (widget.type) {
     MediaType.film => CatalogKind.film,
     MediaType.series => CatalogKind.series,
@@ -122,9 +123,16 @@ class _MovieSearchPageState extends State<MovieSearchPage> {
   };
   String get label => widget.type.label;
   @override
+  void initState() {
+    super.initState();
+    final source = widget.catalog ?? (ownedCatalog = IzMovieCatalog());
+    catalog = MemoryCachedMovieCatalog(source);
+  }
+
+  @override
   void dispose() {
     query.dispose();
-    if (widget.catalog == null) (catalog as IzMovieCatalog).dispose();
+    ownedCatalog?.dispose();
     super.dispose();
   }
 

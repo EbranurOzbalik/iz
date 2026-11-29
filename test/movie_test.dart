@@ -175,6 +175,53 @@ void main() {
     );
   });
 
+  group('session catalog cache', () {
+    test('returns the last successful shelf during a later outage', () async {
+      final delegate = _ControlledMovieCatalog();
+      final catalog = MemoryCachedMovieCatalog(delegate);
+      final token = CancelToken();
+
+      final first = await catalog.featured(
+        MovieLocale.turkish,
+        token,
+        kind: CatalogKind.series,
+        offset: 12,
+      );
+      delegate.failure = StateError('offline');
+      final cached = await catalog.featured(
+        MovieLocale.turkish,
+        token,
+        kind: CatalogKind.series,
+        offset: 12,
+      );
+
+      expect(cached, first);
+      expect(cached.single.title, 'Önbellekteki eser');
+      await expectLater(
+        catalog.featured(
+          MovieLocale.english,
+          token,
+          kind: CatalogKind.series,
+          offset: 12,
+        ),
+        throwsStateError,
+      );
+    });
+
+    test('does not turn a cancelled request into cached content', () async {
+      final delegate = _ControlledMovieCatalog();
+      final catalog = MemoryCachedMovieCatalog(delegate);
+      await catalog.search('iz', MovieLocale.turkish, CancelToken());
+      delegate.failure = StateError('offline');
+      final cancelled = CancelToken()..cancel();
+
+      await expectLater(
+        catalog.search('iz', MovieLocale.turkish, cancelled),
+        throwsStateError,
+      );
+    });
+  });
+
   group('TMDB requests', () {
     late Dio dio;
     late TmdbMovieCatalog catalog;
@@ -290,4 +337,41 @@ void main() {
       },
     );
   });
+}
+
+class _ControlledMovieCatalog implements MovieCatalog {
+  Object? failure;
+  final movie = const Movie(id: 7, title: 'Önbellekteki eser');
+
+  @override
+  bool get isConfigured => true;
+
+  T _result<T>(T value) {
+    if (failure case final error?) throw error;
+    return value;
+  }
+
+  @override
+  Future<Movie> details(
+    int id,
+    MovieLocale locale,
+    CancelToken token, {
+    CatalogKind kind = CatalogKind.film,
+  }) async => _result(movie);
+
+  @override
+  Future<List<Movie>> featured(
+    MovieLocale locale,
+    CancelToken token, {
+    CatalogKind kind = CatalogKind.film,
+    int offset = 0,
+  }) async => _result([movie]);
+
+  @override
+  Future<List<Movie>> search(
+    String query,
+    MovieLocale locale,
+    CancelToken token, {
+    CatalogKind kind = CatalogKind.film,
+  }) async => _result([movie]);
 }
