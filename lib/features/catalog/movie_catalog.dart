@@ -1,4 +1,7 @@
+import 'dart:convert';
+
 import 'package:dio/dio.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 import 'package:iz/core/http_client.dart';
 import 'package:iz/features/catalog/movie.dart';
@@ -242,13 +245,43 @@ class TmdbMovieCatalog implements MovieCatalog {
   }
 }
 
-/// Keeps the last successful response available during short connection
-/// interruptions. The cache intentionally lives only for the app session so
-/// catalog changes are picked up on the next launch.
-class MemoryCachedMovieCatalog implements MovieCatalog {
-  MemoryCachedMovieCatalog(this.delegate);
+abstract interface class CatalogCacheStore {
+  Future<String?> read(String key);
+  Future<void> write(String key, String value);
+  Future<void> remove(String key);
+}
+
+class PreferencesCatalogCacheStore implements CatalogCacheStore {
+  static const _prefix = 'iz.catalog.v1.';
+  SharedPreferencesAsync get _preferences => SharedPreferencesAsync();
+
+  @override
+  Future<String?> read(String key) => _preferences.getString('$_prefix$key');
+
+  @override
+  Future<void> write(String key, String value) =>
+      _preferences.setString('$_prefix$key', value);
+
+  @override
+  Future<void> remove(String key) => _preferences.remove('$_prefix$key');
+}
+
+/// Keeps successful catalog responses available across short outages and app
+/// restarts. Search queries stay memory-only so the user's searches are not
+/// written to device storage.
+class CachedMovieCatalog implements MovieCatalog {
+  CachedMovieCatalog(
+    this.delegate, {
+    CatalogCacheStore? storage,
+    DateTime Function()? clock,
+    this.maxAge = const Duration(days: 7),
+  }) : storage = storage ?? PreferencesCatalogCacheStore(),
+       clock = clock ?? DateTime.now;
 
   final MovieCatalog delegate;
+  final CatalogCacheStore storage;
+  final DateTime Function() clock;
+  final Duration maxAge;
   final Map<String, List<Movie>> _lists = {};
   final Map<String, Movie> _details = {};
 
@@ -261,6 +294,45 @@ class MemoryCachedMovieCatalog implements MovieCatalog {
     CatalogKind kind,
     Object value,
   ) => '$operation:${locale.name}:${kind.name}:$value';
+
+  String _encode(Iterable<Movie> movies) => jsonEncode({
+    'savedAt': clock().toUtc().toIso8601String(),
+    'movies': movies.map((movie) => movie.toJson()).toList(),
+  });
+
+  Future<List<Movie>?> _readList(String key) async {
+    try {
+      final source = await storage.read(key);
+      if (source == null) return null;
+      final data = jsonDecode(source);
+      if (data is! Map ||
+          data['savedAt'] is! String ||
+          data['movies'] is! List) {
+        throw const FormatException('Geçersiz katalog önbelleği');
+      }
+      final savedAt = DateTime.parse(data['savedAt'] as String);
+      if (clock().toUtc().difference(savedAt) > maxAge) {
+        await storage.remove(key);
+        return null;
+      }
+      final movies = (data['movies'] as List)
+          .map((item) => Movie.fromJson(Map<String, dynamic>.from(item as Map)))
+          .toList(growable: false);
+      return movies;
+    } catch (_) {
+      await storage.remove(key);
+      return null;
+    }
+  }
+
+  Future<void> _write(String key, Iterable<Movie> movies) async {
+    try {
+      await storage.write(key, _encode(movies));
+    } catch (_) {
+      // A cache write must never turn a successful network request into an
+      // application error.
+    }
+  }
 
   @override
   Future<List<Movie>> featured(
@@ -277,10 +349,14 @@ class MemoryCachedMovieCatalog implements MovieCatalog {
         kind: kind,
         offset: offset,
       );
-      return _lists[key] = List.unmodifiable(result);
-    } catch (error) {
+      final cached = _lists[key] = List.unmodifiable(result);
+      await _write(key, cached);
+      return cached;
+    } catch (_) {
       if (token.isCancelled) rethrow;
-      return _lists[key] ?? (throw error);
+      final cached = _lists[key] ?? await _readList(key);
+      if (cached != null) return _lists[key] = List.unmodifiable(cached);
+      rethrow;
     }
   }
 
@@ -296,9 +372,11 @@ class MemoryCachedMovieCatalog implements MovieCatalog {
     try {
       final result = await delegate.search(query, locale, token, kind: kind);
       return _lists[key] = List.unmodifiable(result);
-    } catch (error) {
+    } catch (_) {
       if (token.isCancelled) rethrow;
-      return _lists[key] ?? (throw error);
+      final cached = _lists[key];
+      if (cached != null) return cached;
+      rethrow;
     }
   }
 
@@ -312,10 +390,15 @@ class MemoryCachedMovieCatalog implements MovieCatalog {
     final key = '${locale.name}:${kind.name}:$id';
     try {
       final result = await delegate.details(id, locale, token, kind: kind);
-      return _details[key] = result;
-    } catch (error) {
+      _details[key] = result;
+      await _write('details:$key', [result]);
+      return result;
+    } catch (_) {
       if (token.isCancelled) rethrow;
-      return _details[key] ?? (throw error);
+      final cached =
+          _details[key] ?? (await _readList('details:$key'))?.firstOrNull;
+      if (cached != null) return _details[key] = cached;
+      rethrow;
     }
   }
 

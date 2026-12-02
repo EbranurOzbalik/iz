@@ -126,7 +126,7 @@ class _MovieSearchPageState extends State<MovieSearchPage> {
   void initState() {
     super.initState();
     final source = widget.catalog ?? (ownedCatalog = IzMovieCatalog());
-    catalog = MemoryCachedMovieCatalog(source);
+    catalog = CachedMovieCatalog(source);
   }
 
   @override

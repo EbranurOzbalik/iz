@@ -48,7 +48,7 @@ class _JournalShellState extends State<JournalShell>
   void initState() {
     super.initState();
     final source = widget.movies ?? (ownedCatalog = IzMovieCatalog());
-    catalog = MemoryCachedMovieCatalog(source);
+    catalog = CachedMovieCatalog(source);
     WidgetsBinding.instance.addObserver(this);
     if (!widget.store.loaded) widget.store.load();
   }

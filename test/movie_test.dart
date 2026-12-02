@@ -178,7 +178,10 @@ void main() {
   group('session catalog cache', () {
     test('returns the last successful shelf during a later outage', () async {
       final delegate = _ControlledMovieCatalog();
-      final catalog = MemoryCachedMovieCatalog(delegate);
+      final catalog = CachedMovieCatalog(
+        delegate,
+        storage: _MemoryCatalogCache(),
+      );
       final token = CancelToken();
 
       final first = await catalog.featured(
@@ -210,7 +213,10 @@ void main() {
 
     test('does not turn a cancelled request into cached content', () async {
       final delegate = _ControlledMovieCatalog();
-      final catalog = MemoryCachedMovieCatalog(delegate);
+      final catalog = CachedMovieCatalog(
+        delegate,
+        storage: _MemoryCatalogCache(),
+      );
       await catalog.search('iz', MovieLocale.turkish, CancelToken());
       delegate.failure = StateError('offline');
       final cancelled = CancelToken()..cancel();
@@ -219,6 +225,56 @@ void main() {
         catalog.search('iz', MovieLocale.turkish, cancelled),
         throwsStateError,
       );
+    });
+
+    test('featured shelves survive a new catalog instance', () async {
+      final storage = _MemoryCatalogCache();
+      final online = _ControlledMovieCatalog();
+      final first = CachedMovieCatalog(online, storage: storage);
+      await first.featured(
+        MovieLocale.turkish,
+        CancelToken(),
+        kind: CatalogKind.theatre,
+      );
+
+      final offline = _ControlledMovieCatalog()
+        ..failure = StateError('offline');
+      final restarted = CachedMovieCatalog(offline, storage: storage);
+      final result = await restarted.featured(
+        MovieLocale.turkish,
+        CancelToken(),
+        kind: CatalogKind.theatre,
+      );
+
+      expect(result.single.title, 'Önbellekteki eser');
+      expect(storage.values, isNotEmpty);
+    });
+
+    test('expired persistent shelves are removed and not displayed', () async {
+      final storage = _MemoryCatalogCache();
+      var now = DateTime.utc(2026, 12, 1);
+      final online = CachedMovieCatalog(
+        _ControlledMovieCatalog(),
+        storage: storage,
+        clock: () => now,
+        maxAge: const Duration(days: 7),
+      );
+      await online.featured(MovieLocale.turkish, CancelToken());
+      now = DateTime.utc(2026, 12, 9);
+      final delegate = _ControlledMovieCatalog()
+        ..failure = StateError('offline');
+      final expired = CachedMovieCatalog(
+        delegate,
+        storage: storage,
+        clock: () => now,
+        maxAge: const Duration(days: 7),
+      );
+
+      await expectLater(
+        expired.featured(MovieLocale.turkish, CancelToken()),
+        throwsStateError,
+      );
+      expect(storage.values, isEmpty);
     });
   });
 
@@ -374,4 +430,17 @@ class _ControlledMovieCatalog implements MovieCatalog {
     CancelToken token, {
     CatalogKind kind = CatalogKind.film,
   }) async => _result([movie]);
+}
+
+class _MemoryCatalogCache implements CatalogCacheStore {
+  final values = <String, String>{};
+
+  @override
+  Future<String?> read(String key) async => values[key];
+
+  @override
+  Future<void> remove(String key) async => values.remove(key);
+
+  @override
+  Future<void> write(String key, String value) async => values[key] = value;
 }
