@@ -1,5 +1,6 @@
 import 'package:dio/dio.dart';
 
+import 'package:iz/core/http_client.dart';
 import 'package:iz/features/books/book.dart';
 import 'package:iz/features/books/book_language.dart';
 import 'package:iz/features/journal/journal.dart';
@@ -30,14 +31,7 @@ abstract interface class BookDiscoverySource {
 class OpenLibraryDiscovery implements BookDiscoverySource {
   OpenLibraryDiscovery({Dio? dio})
     : _ownsDio = dio == null,
-      _dio =
-          dio ??
-          Dio(
-            BaseOptions(
-              connectTimeout: const Duration(seconds: 10),
-              receiveTimeout: const Duration(seconds: 20),
-            ),
-          );
+      _dio = dio ?? createHttpClient();
 
   final Dio _dio;
   final bool _ownsDio;

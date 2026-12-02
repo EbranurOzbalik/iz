@@ -1,6 +1,7 @@
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:iz/core/http_client.dart';
 
 import 'package:iz/features/books/book.dart';
 import 'package:iz/features/books/book_cover.dart';
@@ -54,14 +55,7 @@ class _BookDetailPageState extends State<BookDetailPage> {
   @override
   void initState() {
     super.initState();
-    dio =
-        widget.dio ??
-        Dio(
-          BaseOptions(
-            connectTimeout: const Duration(seconds: 10),
-            receiveTimeout: const Duration(seconds: 20),
-          ),
-        );
+    dio = widget.dio ?? createHttpClient();
     editionDetails = loadEditionDetails();
   }
 

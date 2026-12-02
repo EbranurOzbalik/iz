@@ -1,5 +1,6 @@
 import 'package:dio/dio.dart';
 
+import 'package:iz/core/http_client.dart';
 import 'package:iz/features/catalog/movie.dart';
 import 'package:iz/core/network_failure.dart';
 
@@ -29,14 +30,7 @@ class IzMovieCatalog implements MovieCatalog {
   IzMovieCatalog({
     Dio? dio,
     String baseUrl = const String.fromEnvironment('IZ_MOVIE_API_URL'),
-  }) : _dio =
-           dio ??
-           Dio(
-             BaseOptions(
-               connectTimeout: const Duration(seconds: 10),
-               receiveTimeout: const Duration(seconds: 20),
-             ),
-           ),
+  }) : _dio = dio ?? createHttpClient(),
        _ownsDio = dio == null,
        _baseUri = _validBaseUri(baseUrl);
 
@@ -148,14 +142,7 @@ class TmdbMovieCatalog implements MovieCatalog {
   TmdbMovieCatalog({
     Dio? dio,
     String token = const String.fromEnvironment('TMDB_READ_ACCESS_TOKEN'),
-  }) : _dio =
-           dio ??
-           Dio(
-             BaseOptions(
-               connectTimeout: const Duration(seconds: 10),
-               receiveTimeout: const Duration(seconds: 20),
-             ),
-           ),
+  }) : _dio = dio ?? createHttpClient(),
        _ownsDio = dio == null,
        _token = token.trim();
 
