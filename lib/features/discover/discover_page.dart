@@ -6,6 +6,7 @@ import 'package:iz/features/journal/journal_cover.dart';
 import 'package:iz/features/journal/journal_entry_page.dart';
 import 'package:iz/features/journal/journal_store.dart';
 import 'package:iz/features/catalog/movie.dart';
+import 'package:iz/features/catalog/catalog_cache.dart';
 import 'package:iz/features/catalog/movie_catalog.dart';
 import 'package:iz/features/catalog/movie_widgets.dart';
 import 'package:iz/features/journal/reminder_service.dart';

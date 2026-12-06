@@ -14,6 +14,7 @@ import 'package:iz/features/journal/journal_store.dart';
 import 'package:iz/features/journal/journal_statistics_page.dart';
 import 'package:iz/features/discover/discover_page.dart';
 import 'package:iz/features/catalog/movie_catalog.dart';
+import 'package:iz/features/catalog/catalog_cache.dart';
 import 'package:iz/features/catalog/movie.dart';
 import 'package:iz/features/settings/app_info_page.dart';
 import 'package:iz/features/catalog/catalog_discovery_section.dart';
