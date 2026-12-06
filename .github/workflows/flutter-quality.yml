@@ -14,7 +14,7 @@ concurrency:
 
 jobs:
   quality:
-    name: Analyze and test
+    name: Analyze, test and build
     runs-on: ubuntu-latest
     timeout-minutes: 20
 
@@ -40,3 +40,6 @@ jobs:
 
       - name: Run tests
         run: flutter test
+
+      - name: Build Android debug app
+        run: flutter build apk --debug
