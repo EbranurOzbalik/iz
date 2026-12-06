@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:iz/features/books/book.dart';
 import 'package:iz/features/books/book_cover.dart';
 import 'package:iz/features/books/book_discovery.dart';
+import 'package:iz/features/books/book_discovery_cache.dart';
 import 'package:iz/features/books/book_language.dart';
 import 'package:iz/features/journal/journal.dart';
 
@@ -33,7 +34,8 @@ class _ShelfState {
 }
 
 class _BookDiscoverySectionState extends State<BookDiscoverySection> {
-  late final source = widget.source ?? OpenLibraryDiscovery();
+  OpenLibraryDiscovery? ownedSource;
+  late final BookDiscoverySource source;
   final token = CancelToken();
   final popular = _ShelfState();
   final topics = <BookTopic, _ShelfState>{};
@@ -42,6 +44,8 @@ class _BookDiscoverySectionState extends State<BookDiscoverySection> {
   @override
   void initState() {
     super.initState();
+    final rawSource = widget.source ?? (ownedSource = OpenLibraryDiscovery());
+    source = CachedBookDiscoverySource(rawSource);
     loadPopular();
     loadTopic(selectedTopic);
   }
@@ -49,7 +53,7 @@ class _BookDiscoverySectionState extends State<BookDiscoverySection> {
   @override
   void dispose() {
     token.cancel();
-    if (widget.source == null) (source as OpenLibraryDiscovery).dispose();
+    ownedSource?.dispose();
     super.dispose();
   }
 
